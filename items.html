@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Предмети Dota 2 — Повний довідник та опис</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        <span>DOTA 2</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Головна</a>
+        <a href="heroes.html">Герої</a>
+        <a href="items.html" class="active-link">Предмети</a>
+        <a href="mechanics.html">Механіка</a>
+      </nav>
+      <a href="mechanics.html" class="btn btn-small">Механіка гри</a>
+    </div>
+  </header>
+
+  <section class="heroes-page-hero">
+    <div class="container">
+      <span class="badge">Крамниця арени</span>
+      <h1>Предмети Dota 2</h1>
+      <p>Усі ключові предмети для виживання на лінії, мобільності, захисту від магії та підсилення атаки в пізній грі.</p>
+
+      <div class="controls-bar">
+        <input type="text" id="itemSearch" class="search-input" placeholder="Пошук предмета (наприклад: Blink Dagger, BKB, Daedalus, Tango)...">
+        <div class="filter-buttons" id="itemFilterButtons">
+          <button class="filter-btn active" data-cat="all">Усі</button>
+          <button class="filter-btn" data-cat="consumables">Витратні</button>
+          <button class="filter-btn" data-cat="basic">Базові та чоботи</button>
+          <button class="filter-btn" data-cat="weapons">Зброя й атака</button>
+          <button class="filter-btn" data-cat="armor">Броня й захист</button>
+          <button class="filter-btn" data-cat="artifacts">Магія й артефакти</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="heroes">
+    <div class="container">
+      <div class="cards" id="itemsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Фанатський макет у стилі Dota 2 • Довідник предметів</p>
+    </div>
+  </footer>
+
+  <script>
+    // Системні назви предметів у Dota 2 + категорії та українські описи
+    const itemsCatalog = [
+      // Витратні матеріали (consumables)
+      { slug: "tango", name: "Tango", cat: "consumables", catLabel: "Витратний", desc: "Дозволяє з’їсти дерево на карті та поступово відновлювати здоров’я. Незамінний на старті для стійкості на лінії." },
+      { slug: "flask", name: "Healing Salve", cat: "consumables", catLabel: "Витратний", desc: "Швидко відновлює великий обсяг здоров’я союзнику або герою, але ефект переривається при отриманні шкоди від гравців чи Рошана." },
+      { slug: "clarity", name: "Clarity", cat: "consumables", catLabel: "Витратний", desc: "Поступово поповнює запас мани, щоб герой міг частіше використовувати здібності на ранній стадії." },
+      { slug: "faerie_fire", name: "Faerie Fire", cat: "consumables", catLabel: "Витратний", desc: "Дає трохи шкоди від атаки та дозволяє миттєво відновити здоров’я в критичний момент бою." },
+      { slug: "enchanted_mango", name: "Enchanted Mango", cat: "consumables", catLabel: "Витратний", desc: "Забезпечує пасивне відновлення здоров’я та може бути використаний для миттєвого відновлення мани." },
+      { slug: "blood_grenade", name: "Blood Grenade", cat: "consumables", catLabel: "Витратний", desc: "Кидається у ворогів, завдаючи шкоди по площі та сповільнюючи цілей — чудово підходить для агресії на лінії." },
+      { slug: "smoke_of_deceit", name: "Smoke of Deceit", cat: "consumables", catLabel: "Витратний", desc: "Приховує героя та союзників поблизу від ворожих вардів і героїв на відстані, розсіюючись при наближенні до ворога." },
+      { slug: "dust", name: "Dust of Appearance", cat: "consumables", catLabel: "Витратний", desc: "Накладає на ворогів у радіусі ефект, який розкриває невидимість і сповільнює їх." },
+      { slug: "ward_observer", name: "Observer Ward", cat: "consumables", catLabel: "Витратний", desc: "Безкоштовний вард, що дає огляд ключових ділянок карти, рун та підходів до ліній." },
+      { slug: "ward_sentry", name: "Sentry Ward", cat: "consumables", catLabel: "Витратний", desc: "Виявляє ворожі варди та невидимих юнітів у невеликому радіусі навколо себе." },
+      { slug: "tpscroll", name: "Town Portal Scroll", cat: "consumables", catLabel: "Витратний", desc: "Телепортує героя до союзних будівель або аванпостів, дозволяючи швидко рятувати лінії чи переміщатися картою." },
+      { slug: "bottle", name: "Bottle", cat: "consumables", catLabel: "Витратний", desc: "Зберігає заряди для відновлення здоров’я та мани, а також може утримувати руни для подальшого використання." },
+
+      // Базові предмети та чоботи (basic)
+      { slug: "branches", name: "Iron Branch", cat: "basic", catLabel: "Базовий", desc: "Дешевий предмет на всі атрибути, який до того ж створює тимчасове дерево під час використання." },
+      { slug: "circlet", name: "Circlet", cat: "basic", catLabel: "Базовий", desc: "Дає базовий приріст усіх характеристик і слугує основою для складання предметів початкового рівня." },
+      { slug: "bracer", name: "Bracer", cat: "basic", catLabel: "Базовий", desc: "Підсилює Силу, запас здоров’я та базові характеристики; з часом подвоює свої бонуси." },
+      { slug: "wraith_band", name: "Wraith Band", cat: "basic", catLabel: "Базовий", desc: "Підсилює Спритність, швидкість атаки та броню; подвоює бонуси на пізнішій стадії гри." },
+      { slug: "null_talisman", name: "Null Talisman", cat: "basic", catLabel: "Базовий", desc: "Збільшує Інтелект, запас мани та відновлення мани; з часом подвоює свої бонуси." },
+      { slug: "magic_wand", name: "Magic Wand", cat: "basic", catLabel: "Базовий", desc: "Накопичує заряди, коли вороги поруч використовують здібності, і миттєво відновлює здоров’я та ману." },
+      { slug: "soul_ring", name: "Soul Ring", cat: "basic", catLabel: "Базовий", desc: "Жертвує частиною поточного здоров’я, щоб миттєво отримати ману для використання здібностей." },
+      { slug: "boots", name: "Boots of Speed", cat: "basic", catLabel: "Чоботи", desc: "Базове взуття, яке збільшує швидкість пересування та є основою для покращених чобіт." },
+      { slug: "phase_boots", name: "Phase Boots", cat: "basic", catLabel: "Чоботи", desc: "Додають шкоду від атаки, броню та активний ривок крізь інших юнітів зі збільшеною швидкістю." },
+      { slug: "power_treads", name: "Power Treads", cat: "basic", catLabel: "Чоботи", desc: "Дають швидкість атаки та дозволяють перемикати активний атрибут (Сила, Спритність або Інтелект)." },
+      { slug: "arcane_boots", name: "Arcane Boots", cat: "basic", catLabel: "Чоботи", desc: "Збільшують запас мани та періодично відновлюють ману герою й союзникам поруч." },
+      { slug: "tranquil_boots", name: "Tranquil Boots", cat: "basic", catLabel: "Чоботи", desc: "Забезпечують високу швидкість пересування та відновлення здоров’я поза боєм." },
+      { slug: "travel_boots", name: "Boots of Travel", cat: "basic", catLabel: "Чоботи", desc: "Дають високу постійну швидкість руху та дозволяють телепортуватися до союзних крипів і героїв." },
+
+      // Зброя й атака (weapons)
+      { slug: "orb_of_corrosion", name: "Orb of Corrosion", cat: "weapons", catLabel: "Зброя", desc: "Додає атакам ефект отрути, зменшує броню цілі та сповільнює її, допомагаючи переслідувати ворогів." },
+      { slug: "hand_of_midas", name: "Hand of Midas", cat: "weapons", catLabel: "Зброя", desc: "Дає швидкість атаки та дозволяє перетворювати кріпа на додаткове золото й підвищений досвід." },
+      { slug: "maelstrom", name: "Maelstrom", cat: "weapons", catLabel: "Зброя", desc: "Надає атакам шанс випускати ланцюгову блискавку, що прискорює фарм хвиль і лісу." },
+      { slug: "mjollnir", name: "Mjollnir", cat: "weapons", catLabel: "Зброя", desc: "Посилює блискавки атак та дозволяє накласти на союзника щит, який б’є блискавкою у відповідь на удари ворогів." },
+      { slug: "bfury", name: "Battle Fury", cat: "weapons", catLabel: "Зброя", desc: "Додає шкоду, регенерацію та змушує атаки завдавати шкоди по площі за ціллю — класичний інструмент фарму для героїв ближнього бою." },
+      { slug: "desolator", name: "Desolator", cat: "weapons", catLabel: "Зброя", desc: "Знижує броню атакованої цілі та веж, значно збільшуючи фізичну шкоду по героях і будівлях." },
+      { slug: "daedalus", name: "Daedalus", cat: "weapons", catLabel: "Зброя", desc: "Надає потужні критичні удари з високим множником шкоди для пізньої стадії гри." },
+      { slug: "monkey_king_bar", name: "Monkey King Bar", cat: "weapons", catLabel: "Зброя", desc: "Додає магічну шкоду при ударах і гарантує влучання по цілях із ухиленням." },
+      { slug: "butterfly", name: "Butterfly", cat: "weapons", catLabel: "Зброя", desc: "Збільшує Спритність, шкоду, швидкість атаки та дає високий шанс ухилення від фізичних атак." },
+      { slug: "abyssal_blade", name: "Abyssal Blade", cat: "weapons", catLabel: "Зброя", desc: "Підсилює Силу й шкоду, додає шанс оглушення з атак та дозволяє миттєво оглушити ворога активною дією." },
+      { slug: "silver_edge", name: "Silver Edge", cat: "weapons", catLabel: "Зброя", desc: "Переводить у невидимість із прискоренням, а перший удар вимикає пасивні здібності цілі на кілька секунд." },
+      { slug: "bloodthorn", name: "Bloodthorn", cat: "weapons", catLabel: "Зброя", desc: "Накладає безмовність на ворога та підсилює вхідну шкоду по ньому від атак." },
+      { slug: "rapier", name: "Divine Rapier", cat: "weapons", catLabel: "Зброя", desc: "Дає колосальну шкоду від атаки, але випадає на землю при смерті власника та може бути підібраний іншими." },
+
+      // Броня й захист (armor)
+      { slug: "vanguard", name: "Vanguard", cat: "armor", catLabel: "Захист", desc: "Збільшує запас здоров’я та блокує частину вхідної фізичної шкоди від атак." },
+      { slug: "crimson_guard", name: "Crimson Guard", cat: "armor", catLabel: "Захист", desc: "Посилює броню й здоров’я та активує щит, який захищає всю команду поруч від фізичних атак." },
+      { slug: "hood_of_defiance", name: "Hood of Defiance", cat: "armor", catLabel: "Захист", desc: "Підвищує опір магії та регенерацію здоров’я для виживання проти магічних комбінацій." },
+      { slug: "pipe", name: "Pipe of Insight", cat: "armor", catLabel: "Захист", desc: "Створює бар’єр від магічної шкоди навколо героя та союзників у командних сутичках." },
+      { slug: "black_king_bar", name: "Black King Bar", cat: "armor", catLabel: "Захист", desc: "Надає несприйнятливість до більшості заклять та високий опір магії на обмежений час — один із ключових предметів гри." },
+      { slug: "blade_mail", name: "Blade Mail", cat: "armor", catLabel: "Захист", desc: "Дає броню та шкоду, а після активації повертає нападникам значну частину завданої ними шкоди." },
+      { slug: "assault", name: "Assault Cuirass", cat: "armor", catLabel: "Захист", desc: "Підвищує броню та швидкість атаки, створює ауру захисту для союзників і знижує броню ворогів поруч." },
+      { slug: "heart", name: "Heart of Tarrasque", cat: "armor", catLabel: "Захист", desc: "Надає величезний приріст здоров’я та швидку регенерацію, перетворюючи героя на надзвичайно міцну ціль." },
+      { slug: "shivas_guard", name: "Shiva's Guard", cat: "armor", catLabel: "Захист", desc: "Додає броню та інтелект, знижує лікування й швидкість атаки ворогів поблизу та випускає крижану хвилю." },
+      { slug: "aeon_disk", name: "Aeon Disk", cat: "armor", catLabel: "Захист", desc: "Захищає героя від миттєвого знищення, розсіюючи негативні ефекти й блокуючи вхідну шкоду при низькому здоров’ї." },
+      { slug: "linkens_sphere", name: "Linken's Sphere", cat: "armor", catLabel: "Захист", desc: "Дає характеристики й регенерацію, а також створює щит, який блокує одне спрямоване вороже закляття." },
+
+      // Магія, мобільність та артефакти (artifacts)
+      { slug: "blink", name: "Blink Dagger", cat: "artifacts", catLabel: "Мобільність", desc: "Миттєво переміщує героя на велику відстань у вказану точку (не можна використати протягом кількох секунд після отримання шкоди від гравців)." },
+      { slug: "force_staff", name: "Force Staff", cat: "artifacts", catLabel: "Мобільність", desc: "Штовхає обраного героя вперед на коротку дистанцію — допомагає втекти, зайти в бій або виштовхнути союзника з небезпеки." },
+      { slug: "hurricane_pike", name: "Hurricane Pike", cat: "artifacts", catLabel: "Мобільність", desc: "Поєднує властивості Force Staff і Dragon Lance, дозволяючи відштовхнути ціль і швидко пробивати її атаками здалеку." },
+      { slug: "cyclone", name: "Eul's Scepter of Divinity", cat: "artifacts", catLabel: "Артефакт", desc: "Піднімає ціль у вихор на кілька секунд, роблячи її невразливою, але нездатною діяти, та знімає частину ефектів." },
+      { slug: "wind_waker", name: "Wind Waker", cat: "artifacts", catLabel: "Артефакт", desc: "Покращений скіпетр вітрів, яким можна підняти в повітря себе або союзника та пересуватися ним." },
+      { slug: "orchid_malevolence", name: "Orchid Malevolence", cat: "artifacts", catLabel: "Артефакт", desc: "Накладає на ворога безмовність на кілька секунд, а наприкінці дії завдає додаткової шкоди від отриманого ним урону." },
+      { slug: "sheepstick", name: "Scythe of Vyse", cat: "artifacts", catLabel: "Артефакт", desc: "Перетворює ворога на беззахисну тварину на кілька секунд, вимикаючи його здібності та атаки." },
+      { slug: "ultimate_scepter", name: "Aghanim's Scepter", cat: "artifacts", catLabel: "Артефакт", desc: "Покращує, змінює або додає здібності герою та підвищує його базові характеристики." },
+      { slug: "aghanims_shard", name: "Aghanim's Shard", cat: "artifacts", catLabel: "Артефакт", desc: "Дає герою додаткове підсилення або нову здібність за помірнішу ціну порівняно зі Scepter." },
+      { slug: "octarine_core", name: "Octarine Core", cat: "artifacts", catLabel: "Артефакт", desc: "Збільшує запас здоров’я та мани й скорочує час перезаряджання всіх здібностей та предметів." },
+      { slug: "refresher", name: "Refresher Orb", cat: "artifacts", catLabel: "Артефакт", desc: "Миттєво завершує перезаряджання всіх здібностей і більшості предметів героя — ціною великих витрат мани." },
+      { slug: "glimmer_cape", name: "Glimmer Cape", cat: "artifacts", catLabel: "Артефакт", desc: "Дає опір магії та надає герою або союзнику невидимість із затримкою на застосування." },
+      { slug: "solar_crest", name: "Solar Crest", cat: "artifacts", catLabel: "Артефакт", desc: "Підсилює захист і швидкість союзника або послаблює броню та швидкість атаки ворожої цілі." },
+      { slug: "ethereal_blade", name: "Ethereal Blade", cat: "artifacts", catLabel: "Артефакт", desc: "Переводить ціль у примарну форму, унеможливлюючи фізичні атаки та збільшуючи вхідну магічну шкоду." },
+      { slug: "nullifier", name: "Nullifier", cat: "artifacts", catLabel: "Артефакт", desc: "Періодично розсіює позитивні бафи з ворожої цілі та сповільнює її, заважаючи застосовувати захисні предмети." },
+      { slug: "skadi", name: "Eye of Skadi", cat: "artifacts", catLabel: "Артефакт", desc: "Дає великий приріст усіх характеристик, здоров’я та мани, а атаки сповільнюють ціль і послаблюють її лікування." },
+      { slug: "satanic", name: "Satanic", cat: "artifacts", catLabel: "Артефакт", desc: "Забезпечує вампіризм від атак і дозволяє активувати потужний витяг здоров’я, щоб вижити під фокусом ворогів." }
+    ];
+
+    const itemsGrid = document.getElementById("itemsGrid");
+    const itemSearch = document.getElementById("itemSearch");
+    const itemFilterButtons = document.querySelectorAll("#itemFilterButtons .filter-btn");
+    let currentCat = "all";
+
+    function renderItems() {
+      const q = itemSearch.value.trim().toLowerCase();
+      const filtered = itemsCatalog.filter(item => {
+        const matchesCat = currentCat === "all" || item.cat === currentCat;
+        const matchesQuery =
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.catLabel.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        itemsGrid.innerHTML = `<p class="empty-state">Предметів за таким запитом не знайдено.</p>`;
+        return;
+      }
+
+      itemsGrid.innerHTML = filtered.map(item => `
+        <article class="card">
+          <div class="card-img-wrap item-img-wrap">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/items/${item.slug}.png"
+              alt="${item.name}"
+              loading="lazy"
+            >
+            <span class="attr-tag universal">${item.catLabel}</span>
+          </div>
+          <div class="card-body">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    itemFilterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        itemFilterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderItems();
+      });
+    });
+
+    itemSearch.addEventListener("input", renderItems);
+    renderItems();
+  </script>
+
+</body>
+</html>

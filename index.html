@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dota 2 — Портал Героїв, Предметів та Механік</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        <span>DOTA 2</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="active-link">Головна</a>
+        <a href="heroes.html">Герої</a>
+        <a href="items.html">Предмети</a>
+        <a href="mechanics.html">Механіка</a>
+        <a href="rating.html">Рейтинг</a>
+      </nav>
+      <a href="rating.html" class="btn btn-small">Рейтинг і медалі</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="badge">Багатокористувацька MOBA-арена</span>
+        <h1>Обери свого героя. Зруйнуй Трон.</h1>
+        <p>
+          Кожного дня мільйони гравців по всьому світу вступають у битву 5 на 5 як один із понад сотні унікальних героїв. Жоден матч не схожий на попередній.
+        </p>
+        <div class="hero-buttons">
+          <a href="heroes.html" class="btn btn-primary">Герої</a>
+          <a href="items.html" class="btn btn-outline">Предмети</a>
+          <a href="mechanics.html" class="btn btn-outline">Механіка гри</a>
+          <a href="rating.html" class="btn btn-outline">Рейтинг</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="poster-frame">
+          <img
+            src="hero-poster.jpg"
+            alt="Dota 2 — Legion Commander, Juggernaut та Mirana"
+            onerror="this.onerror=null; this.src='https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/legion_commander.png';"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" class="attributes">
+    <div class="container">
+      <div class="section-header">
+        <h2>Чотири шляхи могутності</h2>
+        <p>Кожен герой належить до одного з основних атрибутів, що визначає його стиль бою</p>
+      </div>
+
+      <div class="attr-grid">
+        <div class="attr-box">
+          <h3 class="c-red">Сила</h3>
+          <p>Витривалі бійці передової, здатні витримувати величезну шкоду та ініціювати командні бої.</p>
+        </div>
+        <div class="attr-box">
+          <h3 class="c-green">Спритність</h3>
+          <p>Швидкі вбивці та керрі, чия швидкість атаки й броня зростають із кожним рівнем.</p>
+        </div>
+        <div class="attr-box">
+          <h3 class="c-blue">Інтелект</h3>
+          <p>Майстри заклять і контролю, які керують ходом бою завдяки потужним здібностям.</p>
+        </div>
+        <div class="attr-box">
+          <h3 class="c-gold">Універсальні</h3>
+          <p>Збалансовані герої, які отримують приріст шкоди від усіх трьох атрибутів одночасно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arena" class="cta">
+    <div class="container cta-box">
+      <h2>Битва Древніх уже почалася</h2>
+      <p>Вивчи всіх героїв, підбери правильні предмети, опануй механіки арени та піднімайся в рейтингу.</p>
+      <div class="hero-buttons" style="justify-content: center;">
+        <a href="heroes.html" class="btn btn-primary">Список героїв</a>
+        <a href="items.html" class="btn btn-outline">Усі предмети</a>
+        <a href="mechanics.html" class="btn btn-outline">Механіка гри</a>
+        <a href="rating.html" class="btn btn-outline">Рейтингова система</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Фанатський макет у стилі Dota 2 • Створено для навчання вебдизайну та верстки</p>
+    </div>
+  </footer>
+
+</body>
+</html>

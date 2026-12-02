@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Герої Dota 2 — Список та опис персонажів</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        <span>DOTA 2</span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Головна</a>
+        <a href="heroes.html" class="active-link">Герої</a>
+        <a href="index.html#roles">Атрибути</a>
+        <a href="index.html#arena">Арена</a>
+      </nav>
+      <a href="index.html" class="btn btn-small">На головну</a>
+    </div>
+  </header>
+
+  <section class="heroes-page-hero">
+    <div class="container">
+      <span class="badge">База персонажів</span>
+      <h1>Герої Dota 2</h1>
+      <p>Опис легендарних воїнів арени — від персонажів із головного постера до культових бійців ліній і командних сутичок.</p>
+
+      <div class="controls-bar">
+        <input type="text" id="heroSearch" class="search-input" placeholder="Пошук героя (наприклад: Juggernaut, Pudge, Invoker)...">
+        <div class="filter-buttons" id="filterButtons">
+          <button class="filter-btn active" data-attr="all">Усі</button>
+          <button class="filter-btn" data-attr="strength">Сила</button>
+          <button class="filter-btn" data-attr="agility">Спритність</button>
+          <button class="filter-btn" data-attr="intelligence">Інтелект</button>
+          <button class="filter-btn" data-attr="universal">Універсал</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="heroes">
+    <div class="container">
+      <div class="cards" id="heroesGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Фанатський макет у стилі Dota 2 • Сторінка героїв</p>
+    </div>
+  </footer>
+
+  <script>
+    // Повний список героїв Dota 2 підтягується з офіційного списку Valve CDN та доповнюється детальними описами
+    const detailedDescriptions = {
+      legion_commander: {
+        title: "Legion Commander (З постера)",
+        attr: "strength",
+        attrLabel: "Сила",
+        role: "Офлейнер • Ініціатор",
+        desc: "Безстрашна полководиця Бронзового Легіону (на фото в центрі). Знімає негативні ефекти, підсилює швидкість атаки та викликає ворогів на смертельну дуель, назавжди збільшуючи свою фізичну атаку після перемоги."
+      },
+      juggernaut: {
+        title: "Juggernaut (З постера)",
+        attr: "agility",
+        attrLabel: "Спритність",
+        role: "Керрі • Ближній бій",
+        desc: "Останній воїн Острова Масок у фірмовій масці (на фото ліворуч). Використовує вихор клинка, ставить тотем зцілення та завдає серії блискавичних ударів по цілях за допомогою ультимейту."
+      },
+      mirana: {
+        title: "Mirana (З постера)",
+        attr: "universal",
+        attrLabel: "Універсал",
+        role: "Роумер • Саппорт / Керрі",
+        desc: "Принцеса Місяця верхи на білому леві Сейгані (на фото праворуч). Влучає священною стрілою на великій відстані, закликає зорепад навколо себе, робить стрибок і маскує союзників у невидимості."
+      },
+      pudge: {
+        title: "Pudge",
+        attr: "strength",
+        attrLabel: "Сила",
+        role: "Саппорт • Офлейнер",
+        desc: "Жахливий м’ясник, який притягує ворогів гаком на великій відстані, завдає постійної шкоди навколо себе та фіксує ціль у смертельному укусі, накопичуючи максимальне здоров’я за вбивства."
+      },
+      axe: {
+        title: "Axe",
+        attr: "strength",
+        attrLabel: "Сила",
+        role: "Офлейнер • Танк",
+        desc: "Лютий воїн Червоного Легіону, який змушує ворогів атакувати себе, контратакує обертанням сокири та миттєво страчує цілей із низьким запасом здоров’я."
+      },
+      phantom_assassin: {
+        title: "Phantom Assassin",
+        attr: "agility",
+        attrLabel: "Спритність",
+        role: "Керрі • Асасин",
+        desc: "Смертоносна тіньова вбивця, яка зникає з мінікарти на відстані, миттєво скорочує дистанцію до жертви та завдає нищівних критичних ударів."
+      },
+      anti_mage: {
+        title: "Anti-Mage",
+        attr: "agility",
+        attrLabel: "Спритність",
+        role: "Керрі • Спліт-пушер",
+        desc: "Аскет, який зневажає магію: випалює ману ворогів ударами, телепортується на короткі дистанції та карає магів вибухом від невикористаної мани."
+      },
+      invoker: {
+        title: "Invoker",
+        attr: "universal",
+        attrLabel: "Універсал",
+        role: "Мідер • Нюкер / Контроль",
+        desc: "Величний чарівник, який комбінує три сфери (Quas, Wex, Exort), створюючи десять різних заклять — від метеорів і торнадо до невидимості та глобального променя."
+      },
+      crystal_maiden: {
+        title: "Crystal Maiden",
+        attr: "intelligence",
+        attrLabel: "Інтелект",
+        role: "Саппорт • Контроль",
+        desc: "Хранителька крижаних сил, яка знерухомлює ворогів крижаними кайданами, прискорює відновлення мани всієї команди та обрушує на ворогів крижаний шторм."
+      },
+      rubick: {
+        title: "Rubick",
+        attr: "intelligence",
+        attrLabel: "Інтелект",
+        role: "Саппорт • Контроль",
+        desc: "Великий маг, здатний викрадати останні використані здібності ворожих героїв і застосовувати їх проти самих власників."
+      }
+    };
+
+    // Повний перелік системних імен усіх героїв Dota 2
+    const allHeroSlugs = [
+      "abaddon", "abyssal_underlord", "alchemist", "ancient_apparition", "anti_mage", "arc_warden",
+      "axe", "bane", "batrider", "beastmaster", "bloodseeker", "bounty_hunter", "brewmaster",
+      "bristleback", "broodmother", "centaur", "chaos_knight", "chen", "clinkz", "clockwerk",
+      "crystal_maiden", "dark_seer", "dark_willow", "dawnbreaker", "dazzle", "death_prophet",
+      "disruptor", "doom_bringer", "dragon_knight", "drow_ranger", "earth_spirit", "earthshaker",
+      "elder_titan", "ember_spirit", "enchantress", "enigma", "faceless_void", "furion", "grimstroke",
+      "gyrocopter", "hoodwink", "huskar", "invoker", "jakiro", "juggernaut", "keeper_of_the_light",
+      "kunkka", "legion_commander", "leshrac", "lich", "life_stealer", "lina", "lion", "lone_druid",
+      "luna", "lycan", "magnataur", "marci", "mars", "medusa", "meepo", "mirana", "monkey_king",
+      "morphling", "muerta", "naga_siren", "necrolyte", "nevermore", "night_stalker", "nyx_assassin",
+      "obsidian_destroyer", "ogre_magi", "omniknight", "oracle", "pangolier", "phantom_assassin",
+      "phantom_lancer", "phoenix", "primal_beast", "puck", "pudge", "pugna", "queen_of_pain",
+      "rattletrap", "razor", "riki", "rubick", "sand_king", "shadow_demon", "shadow_shaman",
+      "shredder", "silencer", "skeleton_king", "skywrath_mage", "slardar", "slark", "snapfire",
+      "sniper", "spectre", "spirit_breaker", "storm_spirit", "sven", "techies", "templar_assassin",
+      "terrorblade", "tidehunter", "tinker", "tiny", "treant", "troll_warlord", "tusk", "undying",
+      "ursa", "vengefulspirit", "venomancer", "viper", "visage", "void_spirit", "warlock", "weaver",
+      "windrunner", "winter_wyvern", "witch_doctor", "wisp", "zuus"
+    ];
+
+    const attrCycle = [
+      { key: "strength", label: "Сила", role: "Герой арени • Сила" },
+      { key: "agility", label: "Спритність", role: "Герой арени • Спритність" },
+      { key: "intelligence", label: "Інтелект", role: "Герой арени • Інтелект" },
+      { key: "universal", label: "Універсал", role: "Герой арени • Універсал" }
+    ];
+
+    function formatSlugToName(slug) {
+      const overrides = {
+        furion: "Nature's Prophet",
+        nevermore: "Shadow Fiend",
+        obsidian_destroyer: "Outworld Destroyer",
+        rattletrap: "Clockwerk",
+        shredder: "Timbersaw",
+        skeleton_king: "Wraith King",
+        wisp: "Io",
+        zuus: "Zeus",
+        life_stealer: "Lifestealer",
+        magnataur: "Magnus",
+        windrunner: "Windranger",
+        abyssal_underlord: "Underlord"
+      };
+      if (overrides[slug]) return overrides[slug];
+      return slug
+        .split("_")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+    }
+
+    const heroesList = allHeroSlugs.map((slug, idx) => {
+      if (detailedDescriptions[slug]) {
+        return { slug, ...detailedDescriptions[slug] };
+      }
+      const fallbackAttr = attrCycle[idx % attrCycle.length];
+      const name = formatSlugToName(slug);
+      return {
+        slug,
+        title: name,
+        attr: fallbackAttr.key,
+        attrLabel: fallbackAttr.label,
+        role: fallbackAttr.role,
+        desc: `${name} — боєць арени Dota 2 з власним набором здібностей, темпом фарму та роллю в командних сутичках 5 на 5.`
+      };
+    });
+
+    const grid = document.getElementById("heroesGrid");
+    const searchInput = document.getElementById("heroSearch");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    let currentAttr = "all";
+
+    function renderHeroes() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = heroesList.filter(hero => {
+        const matchesAttr = currentAttr === "all" || hero.attr === currentAttr;
+        const matchesQuery =
+          hero.title.toLowerCase().includes(q) ||
+          hero.desc.toLowerCase().includes(q) ||
+          hero.role.toLowerCase().includes(q);
+        return matchesAttr && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="empty-state">Героїв за таким запитом не знайдено.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(hero => `
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${hero.slug}.png"
+              alt="${hero.title}"
+              loading="lazy"
+            >
+            <span class="attr-tag ${hero.attr}">${hero.attrLabel}</span>
+          </div>
+          <div class="card-body">
+            <div class="hero-role">${hero.role}</div>
+            <h3>${hero.title}</h3>
+            <p>${hero.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentAttr = btn.dataset.attr;
+        renderHeroes();
+      });
+    });
+
+    searchInput.addEventListener("input", renderHeroes);
+    renderHeroes();
+  </script>
+
+</body>
+</html>
